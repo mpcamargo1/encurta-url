@@ -7,13 +7,14 @@ import {
   Validators,
 } from '@angular/forms';
 import { Subscription } from 'rxjs';
+import { MessagePanel } from '../../shared/components/message-panel/message-panel';
 import { EncurtarLinkService } from './encurtar-link-service';
 import { EncurtarLinkRequest } from './EncurtarLinkRequest';
 import { EncurtarLinkToQrCodeRequest } from './EncurtarLinkToQrCodeRequest';
 
 @Component({
   selector: 'app-encurtar-link-form',
-  imports: [FormsModule, ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule, MessagePanel],
   templateUrl: './encurtar-link-form.html',
   styleUrl: './encurtar-link-form.css',
 })

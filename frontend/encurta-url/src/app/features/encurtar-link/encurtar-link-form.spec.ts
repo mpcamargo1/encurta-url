@@ -21,6 +21,10 @@ describe('EncurtarLinkForm', () => {
     expect(component).toBeTruthy();
   });
 
+  it('deve exibir o painel de mensagens dentro do formulário', () => {
+    expect(fixture.nativeElement.querySelector('form app-message-panel')).toBeTruthy();
+  });
+
   describe('Validações do link', () => {
     let control: AbstractControl;
 

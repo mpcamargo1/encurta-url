@@ -18,7 +18,6 @@ describe('App', () => {
 
   it('deve ser criado', () => {
     expect(app).toBeTruthy();
-    expect(fixture.nativeElement.querySelector('app-message-box')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('app-header')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });

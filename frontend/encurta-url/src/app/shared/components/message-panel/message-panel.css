@@ -1,0 +1,145 @@
+:host {
+    --panel-padding: 18px;
+    --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+    width: 100%;
+}
+
+#message-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    animation: drop-down 0.9s var(--panel-ease);
+}
+
+.message-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+@keyframes drop-down {
+    from {
+        grid-template-rows: 0fr;
+        opacity: 0;
+    }
+
+    to {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+}
+
+#message-panel-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0 0;
+    padding: 40px var(--panel-padding) var(--panel-padding);
+    border-radius: 12px;
+    background-color: hsl(var(--secondary));
+    color: hsl(var(--secondary-foreground));
+    box-shadow: 0 -3px 6px -2px hsl(var(--foreground) / 0.12);
+}
+
+#message-panel[data-message-type="error"] #message-panel-content {
+    color: red;
+}
+
+#message-panel[data-message-name="qrcodeGerado"] #message-panel-content {
+    align-items: center;
+}
+
+#message-panel-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#message-panel-error-icon {
+    flex-shrink: 0;
+    font-size: x-large;
+}
+
+#message-panel-toggle {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: hsl(var(--primary));
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#message-panel[data-message-type="error"] #message-panel-toggle {
+    color: red;
+}
+
+#message-panel-toggle:hover {
+    background-color: hsl(var(--muted));
+}
+
+#message-panel-toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--primary));
+}
+
+#message-panel-toggle i {
+    transition: transform 0.3s ease;
+}
+
+#qrcode-img {
+    width: min(256px, 100%);
+    aspect-ratio: 1 / 1;
+}
+
+#qrcode-download {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: hsl(var(--primary));
+    font-size: large;
+}
+
+#qrcode-download:hover {
+    opacity: 0.9;
+}
+
+#message-panel-clip {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: inherit;
+    overflow: hidden;
+    transition: height 0.35s var(--panel-ease);
+}
+
+#message-panel.collapsed #message-panel-clip {
+    -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+
+#message-panel.collapsed #message-panel-toggle i {
+    transform: rotate(180deg);
+}
+
+@media (min-width: 768px) {
+    #message-panel-content {
+        padding: var(--panel-padding) 56px var(--panel-padding) var(--panel-padding);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #message-panel,
+    #message-panel-clip,
+    #message-panel-toggle i {
+        animation: none;
+        transition: none;
+    }
+}
