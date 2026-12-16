@@ -1,17 +1,28 @@
 form {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
     width: 90vw;
-    height: 16vh;
-    min-height: 130px;
     border: 6px solid white;
     border-radius: 12px;
     margin-top: 25px;
     box-shadow: 0 0 0 2px hsl(0 0% 100%), 0 0 100px -20px hsl(var(--primary));
+    background-color: hsl(var(--background));
     position: relative;
+}
+
+#form-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: max(16vh, 130px);
+}
+
+#input-container,
+#btn-container {
+    flex: 1 0 48px;
 }
 
 #input-container {
@@ -106,8 +117,13 @@ i {
 }
 
 .validation-error-hint {
-    margin-top: 10px;
-    margin-left: 15px;
+    flex-basis: 100%;
+    justify-content: center;
+    font-size: small;
+}
+
+.validation-error-hint i {
+    font-size: large;
 }
 
 #toggle-btn-container {
@@ -115,7 +131,9 @@ i {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 11px;
+  margin-bottom: 5px;
 }
 
 #generate-qrcode-tip {
@@ -124,11 +142,20 @@ i {
 
 @media (min-width: 768px) {
     form {
+        max-width: 669px;
+    }
+
+    #form-controls {
         flex-direction: row;
         flex-wrap: wrap;
         min-height: 108px;
-        max-width: 669px;
         max-height: 108px;
+    }
+
+    #input-container,
+    #btn-container {
+        flex-basis: auto;
+        flex-shrink: 1;
     }
 
     #input-container {
@@ -149,6 +176,14 @@ i {
 
     #toggle-btn-container {
        flex-basis: 100%;
+       flex-wrap: nowrap;
        justify-content: flex-end;
+    }
+
+    .validation-error-hint {
+        flex-basis: auto;
+        justify-content: flex-start;
+        margin-right: auto;
+        padding-left: 8px;
     }
 }

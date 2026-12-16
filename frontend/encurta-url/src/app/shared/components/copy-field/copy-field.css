@@ -1,5 +1,6 @@
 .copy-container {
     margin-top: 15px;
+    padding-bottom: 26px;
     position: relative;
 }
 
@@ -7,7 +8,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #f8f9fa;
+    background: hsl(var(--secondary));
     padding: 5px;
     border-radius: 8px;
     border: 1px solid #dee2e6;
@@ -49,8 +50,8 @@
 
 .copy-badge {
     position: absolute;
-    right: 20px;
-    top: 85px;
+    right: 8px;
+    bottom: 2px;
     background: hsl(var(--primary));
     color: white;
     font-size: 12px;
@@ -82,9 +83,5 @@
 @media (min-width: 768px) {
     .input-group {
         flex-direction: row;
-    }
-
-    .copy-badge {
-        top: 50px;
     }
 }
